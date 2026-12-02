@@ -1,10 +1,11 @@
-import os
+from pathlib import Path
 
-LINE = "This week you watered the fake plant twice. My soil cracked. Priorities."
+text = "You just refilled the cat's bowl again. I'm six inches away, crispy."
+words = text.split()
+assert 1 <= len(text) <= 140
+assert 1 <= len(words) <= 20
+assert text.strip() == text
 
-assert 1 <= len(LINE) <= 140 and LINE.strip()
-assert len(LINE.split()) <= 20
-
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-    f.write(LINE)
+target = Path("/output/entry.txt")
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(text, encoding="utf-8")
